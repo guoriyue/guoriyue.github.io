@@ -82,15 +82,9 @@ export default function Home() {
               <h1>Mingfei Guo</h1>
             </div>
             <p>
-              I work on generative video models and 3D reconstruction, with a
-              focus on systems ML and GPU performance. At{' '}
-              <a href="https://www.nvidia.com/">NVIDIA</a>, I build the
-              infrastructure behind neural reconstruction and simulation for
-              autonomous driving.
-            </p>
-            <p>
-              I received my MS from Stanford and my BS from Peking University.
-              Outside work, I write GPU kernels and make small apps.
+              At <a href="https://www.nvidia.com/">NVIDIA</a>, I build tools
+              that turn driving footage into 3D scenes for simulation. I also
+              work on video generation, write GPU kernels, and make small apps.
             </p>
             <div className="social-links">
               <a href="mailto:mingfeiguoo@gmail.com">Email</a>
@@ -124,18 +118,9 @@ export default function Home() {
                   NVIDIA · Neural reconstruction · 2026
                 </p>
                 <p>
-                  Re-render a recorded drive through a different camera rig —
-                  new mounting positions, intrinsics, and lens models (pinhole,
-                  fisheye, f-theta) — so perception for a new vehicle platform
-                  can be trained before that platform has real data. Scenes are
-                  3D Gaussian splatting reconstructions of six-camera drives;
-                  the public Physical AI NuRec Dataset ships 1,500+ of them.
-                </p>
-                <p>
-                  Training on the re-rendered data improved detection precision
-                  and recall in every object category over a zero-shot baseline.
-                  I work on NuRec’s reconstruction infrastructure and
-                  performance, and coauthored this walkthrough.
+                  I work on the 3D reconstruction code behind NuRec. We can
+                  replay a recorded drive through a new car’s camera setup and
+                  train its perception models before the car is on the road.
                 </p>
                 <Authors names="Apurv Naman, Mingfei Guo, Dominik Froehlich, Wonsik Han" />
                 <div className="paper-links">
@@ -160,18 +145,9 @@ export default function Home() {
                 <h3>Asset Harvester</h3>
                 <p className="work-meta">NVIDIA · Coauthor · 2026</p>
                 <p>
-                  Neural reconstruction turns a driving log into a scene, but
-                  not into objects you can move or view from a new angle. Asset
-                  Harvester takes the few, limited-angle views a log has of a
-                  vehicle or pedestrian and produces a complete 3D Gaussian
-                  asset: SparseViewDiT generates the missing views, then a
-                  lifting stage fits Gaussians to them.
-                </p>
-                <p>
-                  The system-level work is what makes it hold up on real data —
-                  large-scale curation of object-centric training tuples,
-                  geometry-aware preprocessing across sensors, augmentation, and
-                  self-distillation.
+                  A driving camera might catch only one side of a passing car.
+                  We generate the missing views and use them to build a 3D
+                  model you can move around in a simulator.
                 </p>
                 <div className="paper-links">
                   <a href={featured.project}>Project & results</a>
@@ -203,25 +179,7 @@ export default function Home() {
                 <p className="work-meta">
                   Training infrastructure · RL post-training
                 </p>
-                <p>
-                  RL post-training for diffusion and flow models, built because
-                  LLM-RL frameworks assume a categorical token action. A visual
-                  policy’s step is a denoise transition over latents, its reward
-                  is computed on decoded pixels or video, and its conditioning
-                  is an image or video rather than a text prefix — so VRL keeps
-                  those semantics explicit behind one Collector → Evaluator →
-                  Algorithm loop that covers both full-sequence and
-                  chunk-autoregressive generation.
-                </p>
-                <p>
-                  Model, reward (OCR, aesthetic, CLIP, PickScore, VideoReward),
-                  algorithm (GRPO, DPO, DiffusionNFT, Flow-DPPO), and
-                  distributed settings compose from YAML layers. 20+ image and
-                  video families are wired in — SD3.5, FLUX, Wan 2.1/2.2,
-                  HunyuanVideo, CogVideoX, Cosmos-Predict2 — and a recipe only
-                  counts as validated once a real run shows rising reward and
-                  changed weights. The SD3.5 OCR-GRPO run above is one.
-                </p>
+                <p>{projects[1].description}</p>
               </div>
             </article>
             <article className="project-card">
@@ -244,20 +202,7 @@ export default function Home() {
                 <p className="work-meta">
                   GPU programming · Differentiable rendering
                 </p>
-                <p>
-                  The whole 3D Gaussian Splatting method — projection,
-                  rasterization, the backward pass, Adam, and densify / prune —
-                  reimplemented in Python with NVIDIA Warp instead of the
-                  reference CUDA. The same kernels run on CPU or GPU with a
-                  one-line config change, so the method fits in a handful of
-                  readable files and trains on a laptop.
-                </p>
-                <p>
-                  Forward and backward follow graphdeco-inria’s reference
-                  implementation; densification follows
-                  gaussian-splatting-lightning, restructured to strip data
-                  preparation down to the minimum.
-                </p>
+                <p>{projects[0].description}</p>
               </div>
             </article>
           </div>
@@ -317,12 +262,9 @@ export default function Home() {
                 </h3>
                 <p className="work-meta">macOS app</p>
                 <p>
-                  A macOS Tahoe app I’m building to re-theme app and folder
-                  icons: pick a theme or import your own PNG / ICNS, apply it to
-                  one app or all of them, and restore the originals any time.
-                  Every change goes through the system’s IconServices helper, so
-                  it never disables SIP or modifies sealed system bundles. Free,
-                  no account.
+                  I’m building a free app for changing app and folder icons on
+                  macOS Tahoe. Pick a theme, use your own artwork, or switch
+                  back to the originals.
                 </p>
               </div>
             </article>
@@ -402,8 +344,7 @@ export default function Home() {
           <Heading title="Personal" kind="personal" />
           <div className="personal-copy">
             <p>
-              Away from code, I enjoy playing riichi mahjong. My favorite games
-              include the <strong>Hollow Knight</strong> series,
+              I play riichi mahjong. I also love <strong>Hollow Knight</strong>,
               <strong> Rain World</strong>, and the <strong>Nikki</strong>{' '}
               dress-up games.
             </p>

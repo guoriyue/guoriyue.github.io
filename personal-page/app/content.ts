@@ -68,42 +68,42 @@ export const projects = [
     name: '3D Gaussian Splatting',
     tag: 'GRAPHICS · PYTHON',
     description:
-      '3D Gaussian Splatting training and rendering in Python and NVIDIA Warp, running on CPU or GPU.',
+      'I wrote the renderer and training loop in Python with NVIDIA Warp. The same kernels run on CPU or GPU, so you can reconstruct the Lego scene on a laptop.',
     url: 'https://github.com/guoriyue/3dgs-warp-scratch',
   },
   {
     name: 'VRL / visual-rl',
     tag: 'VISUAL GENERATION · RL',
     description:
-      'A shared post-training loop for visual generative models, with configurable rollouts, rewards, and algorithms.',
+      'I built VRL to train image and video models with reinforcement learning. In this example, I used OCR to reward Stable Diffusion 3.5 for spelling words correctly.',
     url: 'https://github.com/guoriyue/VRL',
   },
   {
     name: 'LangCommand',
     tag: 'LOCAL AI · C++',
     description:
-      'Describe what you want in plain language and get a runnable shell command back, with an optional explanation, entirely on-device via llama.cpp. Single-shot or loop mode; ships with Qwen2.5-Coder-7B, Qwen2.5-7B, Llama-3.2-1B / 3B, and CodeLlama-13B configs, or bring your own model and system prompt.',
+      'Describe a task and LangCommand writes the shell command for it. It runs locally with llama.cpp and can explain the command before you run it.',
     url: 'https://github.com/guoriyue/LangCommand',
   },
   {
     name: 'InverseUI',
     tag: 'AUTOMATION · TOOLS',
     description:
-      'Record a browser workflow once in the Chrome extension and get Playwright code back with detected intent, typed parameters, and reusable functions. The CLI runs recordings locally with your own credentials, and an AI fix command retries failing scripts with AI-generated patches.',
+      'Record a task in Chrome and get a Playwright script you can edit and run locally.',
     url: 'https://github.com/InverseUI/InverseUI-Recorder',
   },
   {
     name: 'Flash Attention in Slang',
     tag: 'TENSOR CORES · VULKAN · SLANG',
     description:
-      'Forward and backward flash attention in Slang on Vulkan. VK_NV_cooperative_matrix2 drives the QKᵀ and PV GEMMs on tensor cores — S and O stay in cooperative-matrix registers across the softmax — and Split-K spreads work across SMs. On an RTX 5090 (head dim 64, fwd+bwd) it is 1.7–2.7× faster than PyTorch SDPA at sequence lengths 128–2048, and ahead of flash_attn up to 512.',
+      'I wrote Flash Attention kernels in Slang for Vulkan. On an RTX 5090, forward and backward together ran 1.7–2.7× faster than PyTorch SDPA (head size 64, sequence lengths 128–2048).',
     url: 'https://github.com/guoriyue/flash-attention-slang',
   },
   {
     name: 'Llama 3, in Warp',
     tag: 'LLM INFERENCE · NVIDIA WARP · PROFILING',
     description:
-      'Llama 3 inference with everything but tokenization and weight loading written as NVIDIA Warp kernels, plus tiled variants. FP32 outputs match the PyTorch reference; profiling (1.06 s vs 0.31 s per run) showed tiling barely helps because the kernels are already SIMT — a useful negative result.',
+      'My Warp kernels match the PyTorch version of Llama 3 in FP32. I tried tiling them and saw little change in runtime.',
     url: 'https://github.com/guoriyue/warp-llama3-scratch',
   },
 ];
@@ -114,28 +114,28 @@ export const experience = [
     role: 'Software Engineer · Infrastructure, Performance & Simulation',
     period: 'Apr 2024 — Present',
     description:
-      'Building and optimizing infrastructure for neural reconstruction and synthetic-data pipelines with NuRec and DRIVE Sim. My work includes dynamic Gaussian pedestrian animation and faster visual-data preprocessing with GPU codecs and TensorRT.',
+      'I work on NuRec and DRIVE Sim, from animating pedestrians to speeding up video preprocessing with GPU codecs and TensorRT.',
   },
   {
     organization: 'NVIDIA',
     role: 'Software Engineering Intern · Omniverse',
     period: 'Jun — Sep 2023',
     description:
-      'Improved Omniverse Replicator writer throughput by 2× using SIMD data parallelism and an asynchronous task queue.',
+      'I doubled Omniverse Replicator’s write throughput with SIMD and an asynchronous task queue.',
   },
   {
     organization: 'Graph Origin',
     role: 'Research Engineering Intern · Graphics & Compilers',
     period: 'Jul — Aug 2022',
     description:
-      'Worked on graphics and compiler performance, including optimization of low-bit convolution kernels in TVM.',
+      'I optimized low-bit convolution kernels in TVM.',
   },
   {
     organization: 'Google',
     role: 'Software Engineering Intern · APIs & Data Pipelines',
     period: 'Jun — Oct 2021',
     description:
-      'Built an ETL pipeline and an interactive frontend for filtering, querying, and visualizing vendor data.',
+      'I built a data pipeline and a web interface for exploring vendor data.',
   },
 ];
 export const education = [
@@ -144,7 +144,7 @@ export const education = [
     period: '2022 — 2024',
     degree: 'MS, Electrical Engineering',
     focus: 'Software / hardware systems',
-    detail: 'Teaching assistant for CS149: Parallel Computing, Autumn 2023.',
+    detail: 'I was a TA for CS149 (Parallel Computing) in fall 2023.',
     url: 'https://github.com/stanford-cs149/cs149gpt',
     linkLabel: 'CS149 project',
   },
@@ -154,7 +154,7 @@ export const education = [
     degree: 'BS, Electronic Engineering and Computer Science',
     focus: 'AI / ML · Magna cum laude · Top 10%',
     detail:
-      'Teaching assistant for Data Mining, Spring 2022. Designed a term project on quantization of GANs.',
+      'As a Data Mining TA in spring 2022, I designed a project on quantizing GANs.',
     url: 'https://github.com/guoriyue/PKU-Data-Mining-2022-TA',
     linkLabel: 'Teaching materials',
   },
@@ -163,13 +163,13 @@ export const contributions = [
   {
     name: 'Triton',
     description:
-      'Merged fixes across the compiler: TritonGPU layout selection and loop flattening, frontend condition normalization, JIT cache-key correctness under nonlocal shadowing, and NVIDIA / AMD backend work — hoisting the L2 cache-policy register out of the vectorization loop, unique registers for in-thread layout conversions, and sm120 TMA GEMM test coverage.',
+      'I fixed bugs in GPU layout selection and JIT caching, and improved code generation for NVIDIA and AMD GPUs.',
     url: 'https://github.com/triton-lang/triton/pulls?q=is%3Apr+author%3Aguoriyue+is%3Amerged',
   },
   {
     name: 'vLLM',
     description:
-      'Turned on the registry-driven initialization, multimodal-processing, and tensor-schema tests for NVIDIA Cosmos3 once its checkpoint went public, and registered Cosmos3-Super after verifying it maps to the same modules (64 layers vs 36).',
+      'I enabled vLLM’s model and input tests for NVIDIA Cosmos3 and registered the larger Cosmos3-Super model.',
     url: 'https://github.com/vllm-project/vllm/pull/48211',
   },
 ];

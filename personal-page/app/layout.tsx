@@ -23,6 +23,9 @@ const person = {
   ],
 };
 
+const siteDescription =
+  'I build 3D reconstruction tools at NVIDIA. These are my projects and notes on video generation, GPU kernels, and small apps.';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://guoriyue.github.io'),
   alternates: { canonical: '/' },
@@ -46,8 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     title: 'Mingfei Guo',
-    description:
-      'Research, open-source projects, and notes. Exploring 3D reconstruction, visual generation, and efficient machine learning.',
+    description: siteDescription,
     url: 'https://guoriyue.github.io',
     images: [
       {
@@ -62,13 +64,11 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     creator: '@MingfeiGuo',
     title: 'Mingfei Guo',
-    description:
-      'Research, open-source projects, and notes. Exploring 3D reconstruction, visual generation, and efficient machine learning.',
+    description: siteDescription,
     images: ['https://guoriyue.github.io/og.png'],
   },
   title: 'Mingfei Guo — Software Engineer at NVIDIA',
-  description:
-    'Mingfei Guo is a software engineer at NVIDIA working on generative video models, 3D reconstruction, systems ML, and GPU performance. Stanford MS, Peking University BS.',
+  description: siteDescription,
 };
 
 export default function RootLayout({
