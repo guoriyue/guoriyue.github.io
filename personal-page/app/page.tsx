@@ -82,9 +82,15 @@ export default function Home() {
               <h1>Mingfei Guo</h1>
             </div>
             <p>
-              At <a href="https://www.nvidia.com/">NVIDIA</a>, I build tools
-              that turn driving footage into 3D scenes for simulation. I also
-              work on video generation, write GPU kernels, and make small apps.
+              I work on generative video models and 3D reconstruction, with a
+              focus on systems ML and GPU performance. At{' '}
+              <a href="https://www.nvidia.com/">NVIDIA</a>, I build the
+              infrastructure behind neural reconstruction and simulation for
+              autonomous driving.
+            </p>
+            <p>
+              I received my MS from Stanford and my BS from Peking University.
+              Outside work, I write GPU kernels and make small apps.
             </p>
             <div className="social-links">
               <a href="mailto:mingfeiguoo@gmail.com">Email</a>
