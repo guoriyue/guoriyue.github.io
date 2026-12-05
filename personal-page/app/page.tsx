@@ -128,7 +128,6 @@ export default function Home() {
                   replay a recorded drive through a new car’s camera setup and
                   train its perception models before the car is on the road.
                 </p>
-                <p className="authors">I coauthored the walkthrough.</p>
                 <div className="paper-links">
                   <a href={nurecUrl}>Technical blog</a>
                   <a href="https://www.youtube.com/watch?v=tP_nNXsDE80">
